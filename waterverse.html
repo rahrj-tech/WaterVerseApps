@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WaterVerse – Learn. Protect. Inspire.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:  #1a3a2a;
+      --green-mid:   #2d6a4f;
+      --green-soft:  #52b788;
+      --green-light: #b7e4c7;
+      --cream:       #f4f1e8;
+      --sand:        #e9e0cc;
+      --brown:       #6b4f3a;
+      --text:        #1a2e1f;
+      --white:       #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(244,241,232,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(82,183,136,0.15);
+    }
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--green-dark);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--green-soft); }
+    nav ul { list-style: none; display: flex; gap: 36px; }
+    nav ul a {
+      text-decoration: none; color: var(--green-dark);
+      font-size: 0.9rem; font-weight: 500; opacity: 0.75;
+      transition: opacity .2s;
+    }
+    nav ul a:hover { opacity: 1; }
+    .nav-cta {
+      background: var(--green-mid); color: #fff;
+      border: none; padding: 10px 22px; border-radius: 100px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; transition: background .2s, transform .2s;
+    }
+    .nav-cta:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 48px 80px;
+      gap: 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 80% 30%, rgba(82,183,136,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(45,106,79,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-text { position: relative; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-light); color: var(--green-dark);
+      font-size: 0.78rem; font-weight: 600; letter-spacing: .8px;
+      text-transform: uppercase; padding: 6px 14px; border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    .hero-badge::before { content: '🌿'; font-size: 1em; }
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      line-height: 1.1; font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 20px;
+    }
+    h1 em { color: var(--green-soft); font-style: italic; }
+    .hero-desc {
+      font-size: 1.05rem; line-height: 1.7;
+      color: #3a5244; max-width: 480px;
+      margin-bottom: 36px;
+    }
+    .hero-actions { display: flex; gap: 14px; align-items: center; }
+    .btn-primary {
+      background: var(--green-mid); color: #fff;
+      padding: 14px 30px; border-radius: 100px;
+      font-weight: 600; font-size: 0.95rem;
+      border: none; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(45,106,79,0.3);
+      transition: all .25s;
+    }
+    .btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(45,106,79,0.35); }
+    .btn-ghost {
+      background: transparent; color: var(--green-mid);
+      padding: 14px 24px; border-radius: 100px;
+      font-weight: 600; font-size: 0.95rem;
+      border: 2px solid var(--green-soft); cursor: pointer;
+      transition: all .25s;
+    }
+    .btn-ghost:hover { background: var(--green-light); }
+
+    /* Hero card mockup */
+    .hero-visual {
+      position: relative; display: flex;
+      justify-content: center; align-items: center;
+    }
+    .phone-card {
+      background: var(--white);
+      border-radius: 28px;
+      width: 280px;
+      box-shadow: 0 24px 64px rgba(26,58,42,0.18);
+      overflow: hidden;
+      animation: floatUp 3s ease-in-out infinite alternate;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0px); }
+      to   { transform: translateY(-14px); }
+    }
+    .phone-header {
+      background: var(--green-mid);
+      padding: 22px 20px 18px;
+      color: #fff;
+    }
+    .phone-header .greeting {
+      font-family: 'Fraunces', serif;
+      font-size: 1.35rem; font-weight: 700;
+    }
+    .phone-header p { font-size: 0.78rem; opacity: 0.82; margin-top: 4px; line-height: 1.4; }
+    .phone-body { padding: 16px; }
+    .explore-label {
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--green-mid); margin-bottom: 12px;
+    }
+    .quick-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 8px;
+      margin-bottom: 16px;
+    }
+    .quick-item {
+      background: var(--cream); border-radius: 12px;
+      padding: 10px 6px; text-align: center;
+      font-size: 0.65rem; font-weight: 600; color: var(--green-dark);
+      transition: background .2s;
+    }
+    .quick-item .icon { font-size: 1.2rem; display: block; margin-bottom: 4px; }
+    .quick-item:hover { background: var(--green-light); }
+
+    .progress-box {
+      background: var(--green-dark); border-radius: 14px;
+      padding: 14px;
+    }
+    .progress-box .pts {
+      font-family: 'Fraunces', serif;
+      font-size: 1.8rem; color: #fff; font-weight: 700;
+    }
+    .progress-box .pts span { font-size: 0.9rem; color: var(--green-light); }
+    .progress-bar-bg {
+      background: rgba(255,255,255,0.15);
+      border-radius: 100px; height: 6px; margin: 10px 0 4px;
+    }
+    .progress-bar-fill {
+      width: 52%; height: 100%;
+      background: var(--green-soft); border-radius: 100px;
+    }
+    .progress-box .level { font-size: 0.7rem; color: var(--green-light); }
+
+    .floating-badge {
+      position: absolute;
+      background: #fff;
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      font-size: 0.75rem; font-weight: 600;
+      color: var(--green-dark);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .fb-1 { top: -10px; right: -30px; animation: floatUp 2.5s 0.5s ease-in-out infinite alternate; }
+    .fb-2 { bottom: 30px; left: -40px; animation: floatUp 3.2s 1s ease-in-out infinite alternate; }
+
+    /* ── FEATURES ────────────────────────────────────────── */
+    .section { padding: 100px 48px; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--green-soft); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      color: var(--green-dark); line-height: 1.2;
+      max-width: 500px; margin-bottom: 16px;
+    }
+    .section-sub {
+      color: #3a5244; line-height: 1.7;
+      max-width: 480px; margin-bottom: 56px; font-size: 1rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .feat-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px 28px;
+      border: 1px solid rgba(82,183,136,0.15);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .feat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(26,58,42,0.1);
+    }
+    .feat-icon {
+      width: 52px; height: 52px;
+      background: var(--green-light);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 20px;
+    }
+    .feat-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem; color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+    .feat-card p { font-size: 0.9rem; line-height: 1.6; color: #4a6355; }
+
+    /* ── TOPICS ──────────────────────────────────────────── */
+    .topics { background: var(--green-dark); }
+    .topics .section-label { color: var(--green-light); }
+    .topics .section-title { color: var(--white); }
+    .topics .section-sub { color: rgba(255,255,255,0.65); }
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .topic-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px; padding: 24px;
+      display: flex; align-items: center; gap: 18px;
+      cursor: pointer; transition: background .2s, transform .2s;
+    }
+    .topic-card:hover {
+      background: rgba(82,183,136,0.15);
+      transform: translateX(4px);
+    }
+    .topic-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: rgba(82,183,136,0.2);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .topic-card h4 {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem; color: #fff; margin-bottom: 4px;
+    }
+    .topic-card p { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.4; }
+    .topic-arrow {
+      margin-left: auto; color: var(--green-soft);
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+
+    /* ── IMPACT ──────────────────────────────────────────── */
+    .impact-grid {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 24px; margin-top: 56px;
+    }
+    .impact-stat {
+      text-align: center; padding: 32px 20px;
+      background: var(--white); border-radius: 20px;
+      border: 1px solid rgba(82,183,136,0.15);
+    }
+    .impact-stat .num {
+      font-family: 'Fraunces', serif;
+      font-size: 2.4rem; color: var(--green-mid);
+      font-weight: 700; display: block;
+    }
+    .impact-stat .unit { font-size: 0.8rem; color: var(--green-soft); margin-bottom: 6px; }
+    .impact-stat .desc { font-size: 0.85rem; color: #4a6355; }
+
+    /* ── CTA BANNER ──────────────────────────────────────── */
+    .cta-section {
+      background: var(--green-mid);
+      padding: 80px 48px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '💧';
+      position: absolute; font-size: 20rem;
+      opacity: 0.04; top: -60px; right: -60px;
+      pointer-events: none;
+    }
+    .cta-section h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #fff; margin-bottom: 16px;
+    }
+    .cta-section p { color: rgba(255,255,255,0.75); max-width: 500px; margin: 0 auto 32px; line-height: 1.7; }
+    .btn-white {
+      background: #fff; color: var(--green-dark);
+      padding: 14px 32px; border-radius: 100px;
+      font-weight: 700; font-size: 0.95rem;
+      border: none; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      transition: all .25s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.2); }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--green-dark);
+      padding: 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid rgba(82,183,136,0.15);
+    }
+    footer .logo { color: #fff; }
+    footer .logo span { color: var(--green-light); }
+    footer p { font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+    footer .footer-links { display: flex; gap: 24px; }
+    footer .footer-links a {
+      font-size: 0.82rem; color: rgba(255,255,255,0.5);
+      text-decoration: none; transition: color .2s;
+    }
+    footer .footer-links a:hover { color: var(--green-light); }
+
+    /* ── SCROLL ANIMATION ────────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      nav ul { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; text-align: center; gap: 40px; }
+      .hero-desc { margin: 0 auto 28px; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { justify-content: center; }
+      .floating-badge { display: none; }
+      .section { padding: 72px 24px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .topics-grid { grid-template-columns: 1fr; }
+      .impact-grid { grid-template-columns: repeat(2,1fr); }
+      footer { flex-direction: column; gap: 20px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">WATER<span>VERSE</span></div>
+  <ul>
+    <li><a href="#learn">Learn</a></li>
+    <li><a href="#topics">Topics</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#activities">Activities</a></li>
+  </ul>
+  <button class="nav-cta">Start Exploring</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">Educational Platform</div>
+    <h1>Learn. Protect.<br><em>Inspire.</em></h1>
+    <p class="hero-desc">Welcome to WaterVerse — where we learn about water, nature, and a better future together. Explore, earn points, and make a real impact.</p>
+    <div class="hero-actions">
+      <button class="btn-primary">Start Learning →</button>
+      <button class="btn-ghost">Explore the Site</button>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="phone-card">
+      <div class="phone-header">
+        <div class="greeting">Hello, Explorer! 👋</div>
+        <p>Welcome to WaterVerse, where we learn about water, nature, and a better future.</p>
+      </div>
+      <div class="phone-body">
+        <div class="explore-label">Explore WaterVerse</div>
+        <div class="quick-grid">
+          <div class="quick-item"><span class="icon">📚</span>Learn</div>
+          <div class="quick-item"><span class="icon">🗺️</span>Explore</div>
+          <div class="quick-item"><span class="icon">🎯</span>Activities</div>
+          <div class="quick-item"><span class="icon">🌱</span>Impact</div>
+        </div>
+        <div class="progress-box">
+          <div class="pts">1,250 <span>🍃 pts</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill"></div></div>
+          <div class="level">Level 3 · Water Guardian — 790 / 1500 XP</div>
+        </div>
+      </div>
+    </div>
+    <div class="floating-badge fb-1">🏅 New Badge!<br><small style="font-weight:400;color:#666">Guardian Unlocked</small></div>
+    <div class="floating-badge fb-2">🌿 7-Day Streak!<br><small style="font-weight:400;color:#666">Keep it up!</small></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="learn">
+  <div class="section-label">Why WaterVerse</div>
+  <div class="section-title">Learning that actually matters</div>
+  <p class="section-sub">Combining hands-on activities, real-world exploration, and gamified progress so every lesson sticks.</p>
+  <div class="features-grid">
+    <div class="feat-card reveal">
+      <div class="feat-icon">📖</div>
+      <h3>Interactive Learning</h3>
+      <p>Engaging materials about water, nature, and sustainability. Each module is designed to be hands-on and memorable.</p>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-icon">🗺️</div>
+      <h3>Real Site Exploration</h3>
+      <p>Navigate the WaterVerse park and discover each zone — from wetlands to hydropower systems.</p>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-icon">🎮</div>
+      <h3>Gamification</h3>
+      <p>Earn points, badges, and level up your impact. Compete on the leaderboard with fellow explorers.</p>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-icon">🔬</div>
+      <h3>Fun Activities</h3>
+      <p>Join hands-on workshops and community events like building your own mini water wheel.</p>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-icon">📊</div>
+      <h3>Track Real Impact</h3>
+      <p>See exactly how we manage water, energy, and nature — from floodwater stored to clean energy generated.</p>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-icon">🌏</div>
+      <h3>Community Action</h3>
+      <p>Together, we make a difference. Volunteer hours, trees planted, and more — all tracked and celebrated.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section class="section topics" id="topics">
+  <div class="section-label">What You'll Learn</div>
+  <div class="section-title" style="color:#fff;">Explore every corner of our natural world</div>
+  <p class="section-sub">Choose a topic to start your journey. Each one reveals a different superpower of nature.</p>
+  <div class="topics-grid reveal">
+    <div class="topic-card">
+      <div class="topic-icon">💧</div>
+      <div>
+        <h4>Water Cycle</h4>
+        <p>Understand how water moves through the channel and powers life.</p>
+      </div>
+      <div class="topic-arrow">›</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🌿</div>
+      <div>
+        <h4>Wetlands</h4>
+        <p>Discover how wetlands protect us from floods and filter our water.</p>
+      </div>
+      <div class="topic-arrow">›</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">⚡</div>
+      <div>
+        <h4>Hydropower</h4>
+        <p>See how water generates clean, renewable energy for our future.</p>
+      </div>
+      <div class="topic-arrow">›</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🦋</div>
+      <div>
+        <h4>Biodiversity</h4>
+        <p>Explore the plants and animals that make WaterVerse their home.</p>
+      </div>
+      <div class="topic-arrow">›</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🌱</div>
+      <div>
+        <h4>Sustainability</h4>
+        <p>Small actions for a big impact — learn how every choice counts.</p>
+      </div>
+      <div class="topic-arrow">›</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🌊</div>
+      <div>
+        <h4>Flood Management</h4>
+        <p>Understand how smart water design protects communities downstream.</p>
+      </div>
+      <div class="topic-arrow">›</div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="section" id="impact">
+  <div class="section-label">Our Collective Impact</div>
+  <div class="section-title">Together, we make a difference.</div>
+  <p class="section-sub">Real numbers from real people doing real good — this month's achievements from the WaterVerse community.</p>
+  <div class="impact-grid reveal">
+    <div class="impact-stat">
+      <span class="num">12,450</span>
+      <div class="unit">m³ this month</div>
+      <div class="desc">Floodwater Managed & Slowed</div>
+    </div>
+    <div class="impact-stat">
+      <span class="num">3,250</span>
+      <div class="unit">kWh generated</div>
+      <div class="desc">Clean Energy Produced</div>
+    </div>
+    <div class="impact-stat">
+      <span class="num">320</span>
+      <div class="unit">native plants</div>
+      <div class="desc">Trees & Plants Planted</div>
+    </div>
+    <div class="impact-stat">
+      <span class="num">215</span>
+      <div class="unit">hours contributed</div>
+      <div class="desc">Community Volunteer Hours</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to become a Water Guardian?</h2>
+  <p>Join thousands of explorers learning to protect nature — one drop at a time.</p>
+  <button class="btn-white">Start Your Journey Free →</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="logo">WATER<span>VERSE</span></div>
+    <p style="margin-top:8px">Learn today, protect tomorrow.</p>
+  </div>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">Learn</a>
+    <a href="#">Explore</a>
+    <a href="#">Contact</a>
+  </div>
+  <p>© 2026 WaterVerse. Educational purposes.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
